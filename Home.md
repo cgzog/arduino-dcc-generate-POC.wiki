@@ -45,7 +45,7 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 |:------------------|:------|:--------------------------|
 | HDR_FLAG_RETRANS | 0x80 | Packet retransmission from source; all other flags and types are the same as contained in the original packet |
 
-**Sequence #** - monotonically increasing packet sequence identifier starting at 0 set by the packet sender 
+**Sequence #** - monotonically increasing packet sequence identifier starting at 0 set by the packet sender (wraps from 0xff to 0x00 and continues)
 
 **Reserved** - unused at this time; value always set to 0x00.
 
