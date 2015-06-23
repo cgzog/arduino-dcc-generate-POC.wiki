@@ -19,20 +19,21 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 ## Network Protocol
 
 ### Packet Layout
-     0                   1                   2                   3
-     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-    | Packet length |     Version   |     Type      |     Flags     |
-    +---------------+---------------+---------------+---------------+
-    |                        Data Payload...                        |
+`     0                   1                   2                   3`
+     `0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1`
+    `+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+`
+    `| Packet length |    Version    |     Type      |     Flags     |`
+    `+---------------+---------------+---------------+---------------+`
+    `|                        Data Payload...                        |`
 
 ### Packet Contents
 
-Packet Length
+**Packet Length** - length of total packet (including length and all other header bytes); minimum length is the 4 bytes of the header
 
-Version
+**Version **- protocol version starting with version 0; this will be incremented for major protocol revisions
 
-Type
+**Type** - packet type identifier.  All currently defined packet types are in the table below:
 
-Flags
+
+**Flags** - generic (applying to all packet types) and future expansion for tye-specific flags.  All currently defined flags are in the table below:
 
