@@ -30,10 +30,18 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 
 **Packet Length** - length of total packet (including length and all other header bytes); minimum length is the 4 bytes of the header
 
-**Version **- protocol version starting with version 0; this will be incremented for major protocol revisions
+**Version**- protocol version starting with version 0; this will be incremented for major protocol revisions
 
 **Type** - packet type identifier.  All currently defined packet types are in the table below:
 
+Type	Value	Description
+HDR_TYPE_PAD	0x0000	Padding: Padding Frame.
+HDR_TYPE_DATA	0x0001	Data: Data Fragment.
+HDR_TYPE_NAK	0x0002	NAK: Request retransmission.
+HDR_TYPE_SM	0x0003	Status Messages: Feedback from subscription on window and buffer status.
+HDR_TYPE_ERR	0x0004	Error: Error.
+HDR_TYPE_SETUP	0x0005	Setup: Setup.
+HDR_TYPE_EXT	0xFFFF	Extension Header: Used to extend more options as well as extensions (TBD).
 
 **Flags** - generic (applying to all packet types) and future expansion for tye-specific flags.  All currently defined flags are in the table below:
 
