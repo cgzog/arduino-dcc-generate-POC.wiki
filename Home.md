@@ -41,3 +41,6 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 
 **Flags** - generic (applying to all packet types) and future expansion for tye-specific flags.  All currently defined flags are in the table below:
 
+| Flag | Value	| Description |
+|:------------|:------|:--------------------------|
+| HDR_FLAG_RETRANS | 0x80 | Packet retransmission from source |
