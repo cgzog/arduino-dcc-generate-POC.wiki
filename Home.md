@@ -14,7 +14,7 @@ Chris Herzog chris.herzog@gmail.com
 
 ## Network Connectivity
 
-The generator uses UDP in order to prevent TCP flow control from slowing down the network traffic.  Each UDP packet is a separate and complete DCC packet ready to be put onto the rails with some protocol overhead.  The overhead provides information such as packet length, flags, and sequence numbering (to detect lost messages and possibly retransmit those in the future.
+The generator uses UDP in order to prevent TCP flow control from slowing down the network traffic.  In the case of sending DCC packets, each UDP packet is a separate and complete DCC packet ready to be put onto the rails with some protocol overhead.  The overhead provides information such as packet length, flags, and sequence numbering (to detect lost messages and possibly retransmit those in the future.
 
 ## Network Protocol
 
@@ -24,7 +24,7 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
     +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+  
     | Packet length |    Version    |     Type      |     Flags     |  
     +---------------+---------------+---------------+---------------+  
-    |                        Data Payload...                        |  
+    |  Sequence #   |    Reserved   |           Payload...          |  
 
 ### Packet Contents
 
@@ -44,3 +44,10 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 | Flag | Value	| Description |
 |:------------------|:------|:--------------------------|
 | HDR_FLAG_RETRANS | 0x80 | Packet retransmission from source; all other flags and types are the same as contained in the original packet |
+
+**Sequence #** - monotonically increasing packet sequence identifier starting at 0 set by the packet sender 
+
+**Reserved** - unused at this time; value always set to 0x00.
+
+**Payload** - Type-specific data payload bytes
+
