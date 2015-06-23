@@ -35,6 +35,7 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 **Type** - packet type identifier.  All currently defined packet types are in the table below:
 
 | Type	| Value	| Description |
+|:------------|:------|:--------------------------|
 | HDR_TYPE_DCC | 0x00 | DCC Command packet |
 | HDR_TYPE_ACK | 0xff | Packet Ack - payload contains sequence number being ACK'd |
 
