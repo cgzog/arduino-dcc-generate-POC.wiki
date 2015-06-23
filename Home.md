@@ -37,10 +37,10 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 | Type	| Value	| Description |
 |:------------------|:------|:--------------------------|
 | HDR_TYPE_DCC | 0x00 | DCC Command packet |
-| HDR_TYPE_ACK | 0xff | Packet Ack - payload contains sequence number being ACK'd |
+| HDR_TYPE_ACK | 0xff | Packet Acknowledgement from the receiver - payload contains sequence number being ACK'd |
 
-**Flags** - generic (applying to all packet types) and future expansion for tye-specific flags.  All currently defined flags are in the table below:
+**Flags** - generic (applying to all packet types) and future expansion for type-specific flags.  All currently defined flags are in the table below:
 
 | Flag | Value	| Description |
 |:------------------|:------|:--------------------------|
-| HDR_FLAG_RETRANS | 0x80 | Packet retransmission from source |
+| HDR_FLAG_RETRANS | 0x80 | Packet retransmission from source; all other flags and types are the same as contained in the original packet |
