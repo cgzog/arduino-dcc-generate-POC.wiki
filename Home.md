@@ -51,3 +51,18 @@ The generator uses UDP in order to prevent TCP flow control from slowing down th
 
 **Payload** - Type-specific data payload bytes
 
+## DCC Processing
+
+### DCC Packet Reception
+
+### DCC Packet Generation
+
+### DCC Idle
+
+At the conclusion of each DCC packet or each time through the main loop if no packet is recevied, a DCC "Zero" packet will be generated.  The timing of the loop is setup to generate a continuous stream of "Zero" packets within the appropriate NMRA-specified parameters.
+
+No "Zero-stretching" or other accommodation for analog locomotives is currently supported.
+
+### DCC Hardware
+
+Motor Shield with H-bridge
